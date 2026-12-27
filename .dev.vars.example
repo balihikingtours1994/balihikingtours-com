@@ -1,0 +1,21 @@
+# Cloudflare Workers Secrets Template
+# Used by "Deploy to Cloudflare" one-click setup and local `wrangler dev` (copy to `.dev.vars`)
+
+# --- Required: New Cloudinary Account (Server-Side Signed Uploads & Importer) ---
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+# --- Recommended: Security & Admin Bootstrap ---
+SUPERADMIN_SETUP_SECRET=
+VOUCHER_SIGNING_SECRET=
+
+# --- Optional: AI Providers (choose Gemini, OpenRouter, OpenAI, etc.) ---
+GEMINI_API_KEY=
+OPENROUTER_API_KEY=
+OPENROUTER_MODEL=google/gemini-2.5-flash
+
+# --- Optional: Email & PayPal ---
+RESEND_API_KEY=
+PAYPAL_CLIENT_SECRET=
+PAYPAL_SANDBOX_CLIENT_SECRET=

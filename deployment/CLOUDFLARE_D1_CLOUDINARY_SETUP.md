@@ -4,28 +4,16 @@ This application runs on **Cloudflare Workers** (or **Cloudflare Pages Functions
 
 ---
 
-## 1. Create Your Cloudflare D1 SQLite Database
+## 1. Automatic Cloudflare D1 Provisioning
+
+`wrangler.jsonc` is configured for **Wrangler v4 automatic resource provisioning** (and the **One-Click Deploy to Cloudflare** button). When you click **Deploy to Cloudflare** or run `npx wrangler deploy`, Cloudflare automatically creates and binds `balihikingtours-db` without needing a manual `database_id` beforehand, and the Worker also initializes the schema automatically on first request.
+
+If you prefer to create or migrate D1 manually via CLI:
 
 ```bash
-npx wrangler d1 create baliadventours-db
-```
+# Optional manual creation (skipped when using auto-provisioning)
+npx wrangler d1 create balihikingtours-db
 
-Copy the returned `database_id` into `wrangler.jsonc`:
-
-```jsonc
-"d1_databases": [
-  {
-    "binding": "DB",
-    "database_name": "baliadventours-db",
-    "database_id": "<PASTE_YOUR_D1_DATABASE_ID_HERE>",
-    "migrations_dir": "migrations"
-  }
-]
-```
-
-Apply the initial SQLite schema migration (`migrations/0001_init.sql`):
-
-```bash
 # Remote (Production Cloudflare D1)
 npm run d1:migrate:remote
 

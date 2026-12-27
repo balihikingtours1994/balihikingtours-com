@@ -11,9 +11,10 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "d1:migrate:local": "npx wrangler d1 migrations apply baliadventours-db --local",
-    "d1:migrate:remote": "npx wrangler d1 migrations apply baliadventours-db --remote",
+    "d1:migrate:local": "npx wrangler d1 migrations apply balihikingtours-db --local",
+    "d1:migrate:remote": "npx wrangler d1 migrations apply balihikingtours-db --remote",
     "cf:deploy": "npm run build && npx wrangler deploy",
+    "cf:deploy:migrate": "npm run build && npx wrangler deploy && npx wrangler d1 migrations apply balihikingtours-db --remote",
     "cf:pages:deploy": "npm run build && npx wrangler pages deploy dist",
     "create-superadmin": "tsx scripts/create-superadmin.ts"
   },

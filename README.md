@@ -1,30 +1,50 @@
-# Balitrava — Travel Booking & Tour Operations Platform
+# Balitrava — Bali Tours & Travel Booking Platform
 
-Full-stack React + TypeScript travel booking platform running on:
-- **Hosting & Edge API**: Cloudflare Workers with Static Assets (`wrangler.jsonc`, `cloudflare/worker.ts`)
-- **Database & Authentication**: Convex (`convex/`)
-- **Image Hosting & Delivery**: Cloudflare R2 (`MEDIA_BUCKET`)
+A full-stack travel booking, tour management, and AI itinerary platform built for **Cloudflare Workers** (with Static Assets), **Cloudflare D1 (SQLite)**, and **Cloudinary** image hosting (with a built-in Account-to-Account Cloudinary Image Importer).
 
-## Deployment & Setup Guides
+## Deployment & Getting Started
 
-- **[`DEPLOYMENT_GUIDE.md`](./DEPLOYMENT_GUIDE.md)** — Complete step-by-step production deployment walkthrough (Convex deploy, R2 bucket creation, Cloudflare Worker secrets, CLI & Git CI/CD deploy, custom domain, Superadmin setup, verification, and troubleshooting).
-- **[`deployment/CONVEX_AND_R2_SETUP.md`](./deployment/CONVEX_AND_R2_SETUP.md)** — Deep-dive operations guide for Convex schema/functions, secret rotation, Cloudflare R2 custom domains, scoped S3 API tokens for local dev, inline media migration, and live logs.
-- **[`deployment/INSTALLATION_GUIDE.md`](./deployment/INSTALLATION_GUIDE.md)** — Complete Environment Variables Dictionary, local development setup (port `3000`), and optional integrations (Resend/Mailjet email, PayPal, AI providers, WhatsApp).
+### 1. One-Click Cloudflare Deploy
 
-## Quick Start (Local Development)
+Click the button below to deploy your instance directly into your Cloudflare account (replace `YOUR_GITHUB_USERNAME/YOUR_REPO_NAME` with your repository URL after pushing to GitHub):
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME)
+
+The deploy button reads `wrangler.jsonc` and automatically:
+
+- Provisions your **D1 SQLite database** (`balihikingtours-db`) and applies schema migrations (`migrations/0001_init.sql`)
+- Prompts you to configure your **Cloudinary** credentials (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) and optional AI / email / PayPal secrets
+- Connects your Git repository so every push to `main` redeploys automatically via Cloudflare Workers Builds
+
+For detailed step-by-step instructions, Cloudflare Workers Builds auto-deploy, and GitHub Actions CI setup, see [CLOUDFLARE_DEPLOY.md](./CLOUDFLARE_DEPLOY.md).
+
+### 2. Local Development
+
+**Prerequisites:** Node.js 22+ (uses built-in `node:sqlite` for automatic local D1 emulation at `.local-d1/balitrava.sqlite`).
 
 ```bash
+# 1. Install dependencies
 npm install
+
+# 2. Configure environment variables
 cp .env.example .env
-# Terminal 1: sync Convex backend
-npm run convex:dev
-# Terminal 2: run local preview server on http://localhost:3000
+
+# 3. Run local development server on http://localhost:3000
 npm run dev
 ```
 
-## Production Deploy
+### 3. Manual CLI Deploy
 
 ```bash
-npm run convex:deploy
+# Build frontend & deploy Worker (auto-provisions D1 on first deploy)
 npm run cf:deploy
+
+# Apply D1 schema migrations remotely (also runs automatically at runtime)
+npm run d1:migrate:remote
 ```
+
+### 4. Migrating Photos to Your New Cloudinary Account
+
+1. Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in Cloudflare Workers **Settings → Variables and Secrets** (or via `npx wrangler secret put`).
+2. Sign in to `/admin` and open **Tools → Cloudinary Importer**.
+3. Click **Test Cloudinary Connection**, then **Scan D1 Database** to detect all URLs from your previous Cloudinary account and transfer them into your new Cloudinary account in one workflow.

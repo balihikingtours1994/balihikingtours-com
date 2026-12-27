@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "baliadventours",
+  "name": "balihikingtours-com",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-04-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -52,8 +52,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "baliadventours-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_name": "balihikingtours-db",
       "migrations_dir": "migrations"
     }
   ],
