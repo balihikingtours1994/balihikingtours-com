@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local audit reports & uploaded preview assets
+public/assets/aistudio/
+SECURITY_AUDIT_REPORT.md
+

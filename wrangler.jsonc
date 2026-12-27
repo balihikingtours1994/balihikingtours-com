@@ -1,0 +1,65 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "baliadventours",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api/*",
+      "/.well-known/*",
+      "/llms.txt",
+      "/llms-full.txt",
+      "/robots.txt",
+      "/sitemap.xml",
+      "/",
+      "/tours",
+      "/tours/*",
+      "/tour/*",
+      "/blog",
+      "/blog/*",
+      "/destinations",
+      "/about",
+      "/contact",
+      "/planner",
+      "/trip-planner",
+      "/ai-hub",
+      "/price-list",
+      "/track-booking",
+      "/terms",
+      "/privacy",
+      "/admin",
+      "/admin/*",
+      "/supplier",
+      "/supplier/*",
+      "/agent",
+      "/agent/*",
+      "/customer",
+      "/customer/*",
+      "/login",
+      "/checkout",
+      "/checkout/*",
+      "/booking-success/*",
+      "/booking-confirmation/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "baliadventours-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "keep_vars": true,
+  "vars": {
+    "APP_ENV": "cloudflare-workers",
+    "CLOUDINARY_UPLOAD_FOLDER": "balitrava"
+  }
+}

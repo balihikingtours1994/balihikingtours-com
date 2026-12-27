@@ -1,0 +1,17 @@
+# Curated Private Tours & Local Experiences
+
+> Discover handcrafted private day tours, cultural journeys, waterfall adventures, and authentic local experiences in Bali with transparent tiered pricing and trusted local guides.
+
+## Key Pages
+- [Home](/): Featured signature tours, curated categories, and guest favorites
+- [All Tours](/tours): Browse and filter all private tours and activities
+- [Destinations](/destinations): Explore experiences by region
+- [Travel Journal](/blog): Local guides, travel tips, and cultural stories
+- [Trip Planner](/trip-planner): Build a tailored multi-day itinerary
+- [Track Booking](/track-booking): Check status and vouchers for existing reservations
+- [About](/about): Our local team, values, and hospitality standards
+- [Contact](/contact): Reach our travel concierge team
+
+## Policies
+- [Terms & Conditions](/terms)
+- [Privacy Policy](/privacy)

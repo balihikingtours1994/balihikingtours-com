@@ -1,0 +1,10 @@
+{
+  "name": "Private Tours & Local Experiences",
+  "short_name": "Private Tours",
+  "description": "Curated Private Tours, Local Experiences & Travel Booking Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#163326",
+  "orientation": "portrait-primary"
+}

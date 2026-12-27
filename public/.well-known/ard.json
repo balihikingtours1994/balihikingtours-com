@@ -1,0 +1,75 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Bali Adventours",
+    "identifier": "www.baliadventours.com",
+    "documentationUrl": "https://www.baliadventours.com/llms.txt"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:www.baliadventours.com:catalog:tours-and-experiences",
+      "displayName": "Bali Adventours Tour Catalog API",
+      "type": "application/json",
+      "url": "https://www.baliadventours.com/api/ai/catalog.json",
+      "description": "Structured JSON catalog of private Bali tours, day trips, packages, USD pricing, itineraries, and travel guides.",
+      "capabilities": [
+        "listPublishedTours",
+        "compareTourPackagesAndPricing",
+        "discoverTourCategories",
+        "readTravelGuides"
+      ],
+      "representativeQueries": [
+        "What private tours and day trips does Bali Adventours offer?",
+        "How much do private Bali temple, waterfall, and island day tours cost?",
+        "Compare private Bali tour packages, durations, and inclusions"
+      ],
+      "trustManifest": {
+        "identity": "www.baliadventours.com",
+        "publisher": "Bali Adventours"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:www.baliadventours.com:docs:llms-index",
+      "displayName": "Bali Adventours LLMs Overview",
+      "type": "text/markdown",
+      "url": "https://www.baliadventours.com/llms.txt",
+      "description": "Concise Markdown overview of Bali Adventours, contact details, experience categories, and direct links to published tours and travel guides.",
+      "capabilities": [
+        "summarizeBusiness",
+        "browseTourIndex",
+        "findBookingLinks"
+      ],
+      "representativeQueries": [
+        "Overview of Bali Adventours tours and services",
+        "Where can I browse all tours offered by Bali Adventours?"
+      ],
+      "trustManifest": {
+        "identity": "www.baliadventours.com",
+        "publisher": "Bali Adventours"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:www.baliadventours.com:docs:llms-full",
+      "displayName": "Bali Adventours Complete AI Knowledge Base",
+      "type": "text/markdown",
+      "url": "https://www.baliadventours.com/llms-full.txt",
+      "description": "Comprehensive Markdown knowledge base containing full descriptions, package options, starting prices, highlights, inclusions, and local travel guides.",
+      "capabilities": [
+        "readFullTourDescriptions",
+        "inspectTourInclusions",
+        "planBaliItinerary"
+      ],
+      "representativeQueries": [
+        "Plan a 3-day private Bali itinerary with prices and highlights",
+        "Which Bali private tours include hotel pickup, tickets, and a private driver?"
+      ],
+      "trustManifest": {
+        "identity": "www.baliadventours.com",
+        "publisher": "Bali Adventours"
+      }
+    }
+  ]
+}

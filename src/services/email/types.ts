@@ -1,0 +1,47 @@
+export interface EmailConfig {
+  emailProvider: string;
+  emailApiKey?: string;
+  senderEmail: string;
+  senderName: string;
+  adminNotificationEmail: string;
+  gmailUser?: string;
+  gmailAppPassword?: string;
+  siteName: string;
+  logo?: string;
+  emailLogoURL?: string;
+  officeAddress?: string;
+  supportEmail?: string;
+  supportPhone?: string;
+  primaryColor?: string;
+  secondaryColor?: string;
+  bankName?: string;
+  accountNumber?: string;
+  accountHolder?: string;
+  swiftCode?: string;
+  bankInstructions?: string;
+  appUrl?: string;
+  commSettingsLoaded?: boolean;
+  publicEmailSettingsLoaded?: boolean;
+  templates?: Record<string, any>;
+}
+
+export interface SendEmailParams {
+  to?: string;
+  subject?: string;
+  html?: string;
+  type?: string;
+  booking?: any;
+  extraInfo?: any;
+}
+
+export interface EmailLogEntry {
+  to: string;
+  type: string;
+  bookingId: string | null;
+  subject: string;
+  status: "success" | "skipped" | "failed";
+  reason?: string;
+  createdAt: string | Date;
+  provider: string;
+  errorDetails?: string;
+}

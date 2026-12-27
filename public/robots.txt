@@ -1,0 +1,48 @@
+# Search & AI Agent Crawler Policy
+User-agent: *
+Allow: /
+Allow: /tour/
+Allow: /tours
+Allow: /blog/
+Allow: /destinations
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/ard.json
+Allow: /api/ai/catalog.json
+Disallow: /admin/
+Disallow: /supplier/
+Disallow: /agent/
+Disallow: /customer/
+Disallow: /checkout/
+Disallow: /login
+
+# Explicitly welcome AI Search & Assistant Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: /sitemap.xml
+Agentmap: /.well-known/ard.json

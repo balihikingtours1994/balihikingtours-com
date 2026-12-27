@@ -1,0 +1,648 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-primary: var(--primary-color, #B86B1E);
+  --color-secondary: var(--secondary-color, #163326);
+  --color-ivory: #FAF7F2;
+  --color-sand: #F3EDE2;
+  --color-jungle: #163326;
+  --color-ink: #15231C;
+
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 10px;
+  --radius-4xl: 10px;
+}
+
+:root {
+  --background: #FAF7F2;
+  --surface: #F3EDE2;
+  --border-hairline: #E4DDD0;
+  --primary-color: #B86B1E;
+  --secondary-color: #163326;
+  --ink-color: #15231C;
+  --font-body: "Plus Jakarta Sans";
+  --font-heading: "Fraunces";
+
+  --theme-primary: #B86B1E;
+  --theme-primary-hover: #9E5A17;
+  --theme-primary-text: #945213;
+  --theme-secondary: #163326;
+  --theme-bg: #FAF7F2;
+  --theme-surface: #F3EDE2;
+  --theme-card: #FFFFFF;
+  --theme-border: #E6DDD0;
+  --theme-ink: #15231C;
+  --theme-muted: #55615B;
+  --theme-card-radius: 10px;
+  --theme-btn-radius: 8px;
+}
+
+@layer base {
+  html, body {
+    @apply w-full m-0 p-0;
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--background);
+    color: var(--ink-color);
+  }
+
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    @apply font-sans antialiased;
+    font-family: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--background);
+    color: var(--ink-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-heading), "Fraunces", ui-serif, Georgia, serif;
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading), "Fraunces", ui-serif, Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================================================
+   UNIFIED ADMIN & WORKSPACE DASHBOARD DESIGN SYSTEM (Google Sans Only)
+   Scoped strictly to dashboard routes so storefront themes, presets, and
+   ThemePresetStudio live previews remain 100% untouched.
+   ============================================================================ */
+html:has(body.admin-dashboard-active) {
+  background-color: #FFFFFF;
+}
+
+body.admin-dashboard-active,
+.admin-dashboard-shell {
+  --font-sans: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --primary-color: #163326;
+  --secondary-color: #B86B1E;
+  --background: #FFFFFF;
+  --surface: #F8FAFC;
+  --border-hairline: #E5E7EB;
+  --ink-color: #15231C;
+  background-color: #FFFFFF;
+  font-family: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Neutralize legacy warm cream/yellowish surfaces and borders across all dashboard views */
+body.admin-dashboard-active .bg-\[\#FAF7F2\]:not(.admin-dashboard-shell):not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#FAF7F2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *) {
+  background-color: #F8FAFC;
+}
+
+body.admin-dashboard-active .bg-\[\#FAF7F2\]\/80:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .bg-\[\#FAF7F2\]\/70:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .bg-\[\#FAF7F2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .bg-\[\#FAF7F2\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .bg-\[\#FAF7F2\]\/40:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#FAF7F2\]\/80:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#FAF7F2\]\/70:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#FAF7F2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#FAF7F2\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#FAF7F2\]\/40:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *) {
+  background-color: #F8FAFC;
+}
+
+body.admin-dashboard-active .bg-\[\#F3EDE2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .bg-\[\#F3EDE2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .bg-\[\#E6DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#F3EDE2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#F3EDE2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .bg-\[\#E6DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *) {
+  background-color: #F1F5F9;
+}
+
+body.admin-dashboard-active .hover\:bg-\[\#FAF7F2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#FAF7F2\]\/70:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#FAF7F2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#FAF7F2\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#FAF7F2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#FAF7F2\]\/70:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#FAF7F2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#FAF7F2\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover {
+  background-color: #F3F4F6;
+}
+
+body.admin-dashboard-active .hover\:bg-\[\#F3EDE2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#F3EDE2\]\/70:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#F3EDE2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#EFE8DC\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#E6DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#E6DDD0\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#E6DDD0\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#E6DDD0\]\/40:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+body.admin-dashboard-active .hover\:bg-\[\#E6DDD0\]\/30:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#F3EDE2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#F3EDE2\]\/70:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#F3EDE2\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#EFE8DC\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#E6DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#E6DDD0\]\/60:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#E6DDD0\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#E6DDD0\]\/40:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover,
+.admin-dashboard-shell .hover\:bg-\[\#E6DDD0\]\/30:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *):hover {
+  background-color: #E5E7EB;
+}
+
+body.admin-dashboard-active .border-\[\#E6DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#E6DDD0\]\/80:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#E6DDD0\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#EFE8DC\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#E4DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#E4DDD0\]\/80:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#E6DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#E6DDD0\]\/80:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#E6DDD0\]\/50:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#EFE8DC\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#E4DDD0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#E4DDD0\]\/80:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *) {
+  border-color: #E5E7EB;
+}
+
+body.admin-dashboard-active .border-\[\#D8CEC0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#D8CFC0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#DCD2C2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#D4C7B4\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .border-\[\#C9BFA9\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#D8CEC0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#D8CFC0\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#DCD2C2\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#D4C7B4\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .border-\[\#C9BFA9\]:not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *) {
+  border-color: #D1D5DB;
+}
+
+body.admin-dashboard-active :not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *),
+.admin-dashboard-shell :not([data-storefront-preview="true"]):not([data-storefront-preview="true"] *) {
+  font-family: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Keep monospace strictly for code blocks, stack traces, and raw keys */
+body.admin-dashboard-active code:not([data-storefront-preview="true"] *),
+body.admin-dashboard-active pre:not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .font-mono:not([data-storefront-preview="true"] *) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Prevent faux-bold distortion on Google Sans (max native weight is 700) */
+body.admin-dashboard-active .font-black:not([data-storefront-preview="true"] *),
+body.admin-dashboard-active .font-extrabold:not([data-storefront-preview="true"] *) {
+  font-weight: 700;
+}
+
+/* Uniform crisp heading hierarchy inside dashboard */
+.admin-dashboard-shell h1:not([data-storefront-preview="true"] *),
+.admin-dashboard-shell h2:not([data-storefront-preview="true"] *),
+.admin-dashboard-shell h3:not([data-storefront-preview="true"] *),
+.admin-dashboard-shell h4:not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .font-serif:not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .font-display:not([data-storefront-preview="true"] *),
+.admin-dashboard-shell .font-heading:not([data-storefront-preview="true"] *) {
+  font-family: "Google Sans", "Google Sans Text", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Tabular numerals across dashboard metrics, tables, and charts */
+.admin-dashboard-shell table,
+.admin-dashboard-shell .recharts-wrapper {
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-dashboard-shell button:focus-visible,
+.admin-dashboard-shell a:focus-visible,
+.admin-dashboard-shell input:focus-visible,
+.admin-dashboard-shell select:focus-visible,
+.admin-dashboard-shell textarea:focus-visible {
+  outline: 2px solid #163326;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   DESIGN PRESETS, CUSTOM COLORS & CUSTOM FONTS ENGINE (Storefront Only)
+   NOTE: When data-design-preset="default" and no custom flags are set,
+   NONE of these rules activate — preserving the existing design 100%.
+   ============================================================================ */
+
+/* 1. Custom Fonts (Active for any non-default preset OR custom font selection) */
+.storefront-root[data-design-preset]:not([data-design-preset="default"]),
+.storefront-root[data-custom-fonts="true"] {
+  font-family: var(--font-body);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) h1,
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) h2,
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) h3,
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .font-serif,
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .font-display,
+.storefront-root[data-custom-fonts="true"] h1,
+.storefront-root[data-custom-fonts="true"] h2,
+.storefront-root[data-custom-fonts="true"] h3,
+.storefront-root[data-custom-fonts="true"] .font-serif,
+.storefront-root[data-custom-fonts="true"] .font-display {
+  font-family: var(--font-heading);
+}
+
+/* 2. Theme Colors & Surfaces (Active for any non-default preset OR custom colors) */
+.storefront-root[data-design-preset]:not([data-design-preset="default"]),
+.storefront-root[data-custom-colors="true"] {
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#FAF7F2\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#FAF7F2\] {
+  background-color: var(--theme-bg);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#F3EDE2\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#FDF6EF\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#FFF4EC\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#F3EDE2\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#FDF6EF\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#FFF4EC\] {
+  background-color: var(--theme-surface);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#E85D1A\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#B86B1E\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#E85D1A\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#B86B1E\] {
+  background-color: var(--theme-primary);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .hover\:bg-\[\#D14E10\]:hover,
+.storefront-root[data-custom-colors="true"] .hover\:bg-\[\#D14E10\]:hover {
+  background-color: var(--theme-primary-hover);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .text-\[\#E85D1A\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .text-\[\#B86B1E\],
+.storefront-root[data-custom-colors="true"] .text-\[\#E85D1A\],
+.storefront-root[data-custom-colors="true"] .text-\[\#B86B1E\] {
+  color: var(--theme-primary);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .border-\[\#E85D1A\],
+.storefront-root[data-custom-colors="true"] .border-\[\#E85D1A\] {
+  border-color: var(--theme-primary);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .bg-\[\#163326\],
+.storefront-root[data-custom-colors="true"] .bg-\[\#163326\] {
+  background-color: var(--theme-secondary);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .text-\[\#163326\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .text-\[\#15231C\],
+.storefront-root[data-custom-colors="true"] .text-\[\#163326\],
+.storefront-root[data-custom-colors="true"] .text-\[\#15231C\] {
+  color: var(--theme-ink);
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .border-\[\#E6DDD0\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .border-\[\#D8CEC0\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .border-\[\#EFE8DC\],
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .border-\[\#F2E5D8\],
+.storefront-root[data-custom-colors="true"] .border-\[\#E6DDD0\],
+.storefront-root[data-custom-colors="true"] .border-\[\#D8CEC0\],
+.storefront-root[data-custom-colors="true"] .border-\[\#EFE8DC\],
+.storefront-root[data-custom-colors="true"] .border-\[\#F2E5D8\] {
+  border-color: var(--theme-border);
+}
+
+/* 3. Global Max 10px Border Radius Enforcement (Boxes, Cards, Search Forms, Buttons, Inputs) */
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-t-3xl,
+.rounded-\[12px\],
+.rounded-\[14px\],
+.rounded-\[16px\],
+.rounded-\[18px\],
+.rounded-\[20px\],
+.rounded-\[22px\],
+.rounded-\[24px\],
+.rounded-\[28px\],
+.rounded-\[32px\],
+.rounded-\[36px\],
+.rounded-\[40px\],
+[data-search-bar="true"] {
+  border-radius: 10px !important;
+}
+
+button.rounded-full,
+a.rounded-full,
+input.rounded-full,
+select.rounded-full,
+textarea.rounded-full,
+form.rounded-full,
+[data-search-btn="true"] {
+  border-radius: 8px !important;
+}
+
+.storefront-root[data-design-preset]:not([data-design-preset="default"]) .rounded-2xl:not([data-search-bar="true"]),
+.storefront-root[data-custom-shape="true"] .rounded-2xl:not([data-search-bar="true"]) {
+  border-radius: var(--theme-card-radius, 10px);
+}
+
+.storefront-root[data-custom-shape="true"] button.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-custom-shape="true"] a.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="airbnb"] button.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="airbnb"] a.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="getyourguide"] button.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="getyourguide"] a.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="klook"] button.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="klook"] a.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="aman-resort"] button.rounded-full:not([data-search-btn="true"]),
+.storefront-root[data-design-preset="aman-resort"] a.rounded-full:not([data-search-btn="true"]) {
+  border-radius: var(--theme-btn-radius, 8px);
+}
+
+/* 4. Preset-Specific Signature Aesthetics (Desktop + Mobile) */
+
+/* Airbnb Experiences: crisp pure white, elevated hover shadows, clean header */
+.storefront-root[data-design-preset="airbnb"] > header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ebebeb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.storefront-root[data-design-preset="airbnb"] h1,
+.storefront-root[data-design-preset="airbnb"] h2 {
+  letter-spacing: -0.02em;
+}
+.storefront-root[data-design-preset="airbnb"] .rounded-2xl {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* GetYourGuide Explorer: maritime navy brand weight & crisp structured cards */
+.storefront-root[data-design-preset="getyourguide"] > header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dce3eb;
+}
+.storefront-root[data-design-preset="getyourguide"] h1,
+.storefront-root[data-design-preset="getyourguide"] h2,
+.storefront-root[data-design-preset="getyourguide"] h3 {
+  letter-spacing: -0.015em;
+}
+.storefront-root[data-design-preset] [data-dark-surface="true"] h1,
+.storefront-root[data-design-preset] [data-dark-surface="true"] h2,
+.storefront-root[data-design-preset] [data-dark-surface="true"] h3 {
+  color: #ffffff;
+}
+
+/* Klook Mobile-First: app-like elevated pure-white cards on light neutral canvas */
+.storefront-root[data-design-preset="klook"] > header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #ececec;
+}
+.storefront-root[data-design-preset="klook"] .rounded-2xl {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.045);
+}
+
+/* Apple Cupertino Light: frosted glass bars, tight SF tracking, soft diffused shadows */
+.storefront-root[data-design-preset="apple-cupertino"] > header {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.storefront-root[data-design-preset="apple-cupertino"] h1,
+.storefront-root[data-design-preset="apple-cupertino"] h2 {
+  letter-spacing: -0.028em;
+}
+.storefront-root[data-design-preset="apple-cupertino"] .rounded-2xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+@media (max-width: 767px) {
+  .storefront-root[data-design-preset="apple-cupertino"] nav.fixed {
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+}
+
+/* Apple Liquid Glass: translucent glassmorphic cards + floating mobile dock */
+.storefront-root[data-design-preset="apple-glass"] > header {
+  background-color: rgba(241, 245, 251, 0.75);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+}
+.storefront-root[data-design-preset="apple-glass"] .bg-white {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.storefront-root[data-design-preset="apple-glass"] .rounded-2xl {
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.storefront-root[data-design-preset="apple-glass"] h1,
+.storefront-root[data-design-preset="apple-glass"] h2 {
+  letter-spacing: -0.025em;
+}
+@media (max-width: 767px) {
+  .storefront-root[data-design-preset="apple-glass"] .no-print nav,
+  .storefront-root[data-design-preset="apple-titanium"] .no-print nav {
+    margin: 0 12px 10px 12px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  }
+}
+
+/* Apple Titanium Pro (Dark Mode): Complete cohesive dark surface + text contrast */
+.storefront-root[data-theme-dark="true"] {
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+}
+.storefront-root[data-theme-dark="true"] > header,
+.storefront-root[data-theme-dark="true"] footer {
+  background-color: rgba(18, 20, 26, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-color: var(--theme-border);
+  color: var(--theme-ink);
+}
+.storefront-root[data-theme-dark="true"] .bg-white,
+.storefront-root[data-theme-dark="true"] .bg-white\/95,
+.storefront-root[data-theme-dark="true"] .bg-\[\#F7F7F7\] {
+  background-color: var(--theme-card);
+  color: var(--theme-ink);
+}
+.storefront-root[data-theme-dark="true"] .text-gray-900,
+.storefront-root[data-theme-dark="true"] .text-gray-800,
+.storefront-root[data-theme-dark="true"] .text-\[\#26352D\],
+.storefront-root[data-theme-dark="true"] .text-\[\#3C4B43\] {
+  color: var(--theme-ink);
+}
+.storefront-root[data-theme-dark="true"] .text-gray-600,
+.storefront-root[data-theme-dark="true"] .text-gray-500,
+.storefront-root[data-theme-dark="true"] .text-\[\#5A6760\],
+.storefront-root[data-theme-dark="true"] .text-\[\#6B7871\],
+.storefront-root[data-theme-dark="true"] .text-\[\#4A5850\] {
+  color: var(--theme-muted);
+}
+.storefront-root[data-theme-dark="true"] input,
+.storefront-root[data-theme-dark="true"] select,
+.storefront-root[data-theme-dark="true"] textarea {
+  background-color: #20232b;
+  color: var(--theme-ink);
+  border-color: var(--theme-border);
+}
+.storefront-root[data-theme-dark="true"] .bg-\[\#163326\]:not(footer) {
+  background-color: var(--theme-primary);
+  color: #ffffff;
+}
+.storefront-root[data-theme-dark="true"] footer.bg-\[\#163326\] {
+  background-color: #111318;
+  color: #d1d5db;
+}
+
+/* Apple Pure Monochrome: sharp minimalist gallery feel */
+.storefront-root[data-design-preset="apple-minimal"] > header {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #e4e4e7;
+}
+.storefront-root[data-design-preset="apple-minimal"] h1,
+.storefront-root[data-design-preset="apple-minimal"] h2 {
+  letter-spacing: -0.03em;
+}
+
+/* Aman Sanctuary Luxury: serene travertine & architectural edges */
+.storefront-root[data-design-preset="aman-resort"] h1,
+.storefront-root[data-design-preset="aman-resort"] h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Joyful Design Series: Day-to-Day warm sunlit canvas, bold friendly tracking, soft pills, zero boxes */
+.storefront-root[data-design-preset^="joyful-"] {
+  background-color: var(--theme-bg, #FBF9F4);
+  background-image: radial-gradient(110% 55% at 50% 0%, rgba(255, 213, 122, 0.24) 0%, rgba(245, 202, 210, 0.14) 42%, rgba(251, 249, 244, 0) 78%);
+}
+.storefront-root[data-design-preset^="joyful-"] > header {
+  background-color: rgba(251, 249, 244, 0.88);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px dashed var(--theme-border, #E6DFD1);
+}
+.storefront-root[data-design-preset^="joyful-"] h1,
+.storefront-root[data-design-preset^="joyful-"] h2,
+.storefront-root[data-design-preset^="joyful-"] h3 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.storefront-root[data-design-preset^="joyful-"] button.rounded-full,
+.storefront-root[data-design-preset^="joyful-"] a.rounded-full {
+  border-radius: 9999px !important;
+}
+.storefront-root[data-design-preset^="joyful-"] .rounded-2xl:not([data-search-bar="true"]) {
+  border-radius: 14px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  @media print {
+    nav, header, footer, .no-print, .actions-area {
+      display: none !important;
+    }
+    body {
+      background: white !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .print-only {
+      display: block !important;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    .booking-success-page {
+      padding: 0 !important;
+      background: white !important;
+    }
+    .voucher-card {
+      box-shadow: none !important;
+      border: 1px solid #eee !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      display: block !important;
+    }
+    .voucher-section {
+      page-break-inside: avoid;
+    }
+    .lg\:grid-cols-\[1\.5fr_1fr\] {
+      grid-template-columns: 1fr !important;
+    }
+    .p-12 {
+      padding: 2rem !important;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  input:not(.inline-reading-input),
+  select:not(.inline-reading-input),
+  textarea:not(.inline-reading-input),
+  [contenteditable]:not(.inline-reading-input) {
+    font-size: 16px !important;
+  }
+}
